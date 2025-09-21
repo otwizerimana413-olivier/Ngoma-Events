@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngoma Events Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-login-box {
+            max-width: 400px;
+            margin: 80px auto 0 auto;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(31,38,135,0.18);
+            padding: 2.5rem 2rem 2rem 2rem;
+            text-align: center;
+        }
+        .admin-login-box h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+        .admin-login-box input {
+            width: 100%;
+            padding: 0.9rem;
+            margin-bottom: 1.2rem;
+            border-radius: 10px;
+            border: 1.5px solid #ddd;
+            font-size: 1rem;
+        }
+        .admin-login-box button {
+            width: 100%;
+            background: linear-gradient(90deg, #667eea 60%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 0.9rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .admin-login-box button:hover {
+            background: linear-gradient(90deg, #ffd700 0%, #ff6b6b 100%);
+            color: #333;
+        }
+        .admin-error {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="container">
+        <div class="logo"><img src="logo.png" alt="Ngoma Events Logo" class="site-logo"> Ngoma Events</div>
+        <ul class="nav-links modern-nav">
+            <li><a href="ngoma-events-website (1).html">Subira kuri Website</a></li>
+            <li><a href="#" onclick="document.getElementById('dashboardBox').style.display='block';document.getElementById('loginBox').style.display='none';">Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="admin-login-box" id="loginBox">
+        <h2>Admin Login</h2>
+        <div class="admin-error" id="adminError">Izina cyangwa ijambo banga si byo!</div>
+        <input type="text" id="adminUser" placeholder="Username" required>
+        <input type="password" id="adminPass" placeholder="Password" required>
+        <button onclick="adminLogin()">Injira</button>
+    </div>
+    <div class="admin-login-box" id="dashboardBox">
+        <h2>Admin Dashboard</h2>
+        <p>Murakaza neza, <span id="adminName"></span>!</p>
+        <button onclick="logoutAdmin()">Sohoka</button>
+        <hr class="admin-hr">
+        <div>
+            <h3>Hindura Ibikorwa (Events)</h3>
+            <textarea id="adminEvents" rows="12" class="admin-edit-area" placeholder="Andika ibikorwa bishya hano..." title="Ibikorwa"></textarea>
+            <button onclick="saveContent('events')">Bika Ibikorwa</button>
+        </div>
+        <div>
+            <h3>Hindura Amakuru (News)</h3>
+            <textarea id="adminNews" rows="12" class="admin-edit-area" placeholder="Andika amakuru mashya hano..." title="Amakuru"></textarea>
+            <button onclick="saveContent('news')">Bika Amakuru</button>
+        </div>
+        <div>
+            <h3>Hindura Amafoto (Gallery)</h3>
+            <textarea id="adminGallery" rows="8" class="admin-edit-area" placeholder="Andika amazina y'amafoto cyangwa ibisobanuro hano..." title="Amafoto"></textarea>
+            <button onclick="saveContent('gallery')">Bika Amafoto</button>
+        </div>
+        <div>
+            <h3>Hindura Social Media Links</h3>
+            <label>Instagram:</label>
+            <input type="text" id="adminInstagram" class="admin-edit-area" placeholder="Instagram URL" value="https://www.instagram.com/olivier202581/">
+            <label>Facebook:</label>
+            <input type="text" id="adminFacebook" class="admin-edit-area" placeholder="Facebook URL" value="https://www.facebook.com/profile.php?id=100086594402875">
+            <label>X (Twitter):</label>
+            <input type="text" id="adminX" class="admin-edit-area" placeholder="X URL" value="https://x.com/Olivier131942">
+            <label>Email:</label>
+            <input type="text" id="adminEmail" class="admin-edit-area" placeholder="Email" value="otwizerimana413@gmail.com">
+            <button onclick="saveSocialLinks()">Bika Social Links</button>
+        </div>
+    <div class="admin-note">NB: Ibi bihinduka gusa kuri mudasobwa yawe kugeza usubiyemo page.</div>
+    </div>
+    <script>
+    // Simple demo admin login (username: admin, password: 1234)
+    function adminLogin() {
+        var user = document.getElementById('adminUser').value.trim();
+        var pass = document.getElementById('adminPass').value;
+        var error = document.getElementById('adminError');
+        // Accept either username or email for login
+        var validUser = (user.toLowerCase() === 'twizerimana olivier' || user.toLowerCase() === 'otwizerimana@413gmail.com');
+        var validPass = (pass === 'olivier413@gmail.com');
+        if(validUser && validPass) {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('dashboardBox').style.display = 'block';
+            document.getElementById('adminName').innerText = user;
+            error.style.display = 'none';
+            // Load previous edits if any, or try to fetch from main site if available
+            document.getElementById('adminEvents').value = localStorage.getItem('eventsContent') || getMainContent('events');
+            document.getElementById('adminNews').value = localStorage.getItem('newsContent') || getMainContent('news');
+            document.getElementById('adminGallery').value = localStorage.getItem('galleryContent') || getMainContent('gallery');
+            document.getElementById('adminInstagram').value = localStorage.getItem('instagramLink') || '';
+            document.getElementById('adminFacebook').value = localStorage.getItem('facebookLink') || '';
+            document.getElementById('adminX').value = localStorage.getItem('xLink') || '';
+            document.getElementById('adminEmail').value = localStorage.getItem('emailLink') || '';
+        } else {
+            error.style.display = 'block';
+        }
+    }
+    // Try to get content from main site (if open in another tab)
+    function getMainContent(type) {
+        // This is a placeholder for future integration with the main site
+        // For now, returns an empty string
+        return '';
+    }
+    function logoutAdmin() {
+        document.getElementById('loginBox').style.display = 'block';
+        document.getElementById('dashboardBox').style.display = 'none';
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+    }
+    function saveContent(type) {
+        var content = '';
+        if(type === 'events') {
+            content = document.getElementById('adminEvents').value;
+            localStorage.setItem('eventsContent', content);
+            alert('Ibikorwa byabitswe!');
+        } else if(type === 'news') {
+            content = document.getElementById('adminNews').value;
+            localStorage.setItem('newsContent', content);
+            alert('Amakuru yabitswe!');
+        } else if(type === 'gallery') {
+            content = document.getElementById('adminGallery').value;
+            localStorage.setItem('galleryContent', content);
+            alert('Amafoto yabitswe!');
+        }
+    }
+    function saveSocialLinks() {
+        localStorage.setItem('footerInstagram', document.getElementById('adminInstagram').value);
+        localStorage.setItem('footerFacebook', document.getElementById('adminFacebook').value);
+        localStorage.setItem('footerX', document.getElementById('adminX').value);
+        localStorage.setItem('footerEmail', document.getElementById('adminEmail').value);
+        alert('Social links byakunze!');
+        // Notify other tabs
+        window.dispatchEvent(new Event('storage'));
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngoma Events Admin 2</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin2-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            padding: 1.2rem 0 1rem 0;
+            border-radius: 0 0 18px 18px;
+            margin-bottom: 2rem;
+        }
+        .admin2-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .admin2-nav a.active, .admin2-nav a:hover {
+            background: #ffd700;
+            color: #333;
+        }
+        .admin2-section {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 24px rgba(102,126,234,0.10);
+            padding: 2rem 1.5rem;
+        }
+        .admin2-section h2 {
+            color: #667eea;
+            margin-bottom: 1.2rem;
+        }
+        .admin2-section textarea {
+            width: 100%;
+            min-height: 120px;
+            border-radius: 8px;
+            border: 1.2px solid #bbb;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 1rem;
+            padding: 0.7rem;
+        }
+        .admin2-section button {
+            background: linear-gradient(90deg, #667eea 60%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 0.7rem 2rem;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .admin2-section button:hover {
+            background: #ffd700;
+            color: #333;
+        }
+        .admin2-messages {
+            margin-top: 2rem;
+        }
+        .admin2-message-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .admin2-message-header {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+        .admin2-message-content {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <nav class="admin2-nav">
+        <a href="#" class="active" onclick="showSection('edit')">Hindura Ibirimo</a>
+        <a href="#" onclick="showSection('messages')">Messages</a>
+    </nav>
+    <div id="editSection" class="admin2-section">
+        <h2>Hindura Ibirimo</h2>
+        <textarea id="admin2Content" placeholder="Andika cyangwa hindura ibirimo hano..."></textarea>
+        <button onclick="saveAdmin2Content()">Bika Ibirimo</button>
+    </div>
+    <div id="messagesSection" class="admin2-section" style="display:none;">
+        <h2>Messages y'abagerageje gukoresha</h2>
+        <div class="admin2-messages" id="admin2MessagesList">
+            <!-- Messages will appear here -->
+        </div>
+    </div>
+    <script>
+    function showSection(section) {
+        document.getElementById('editSection').style.display = (section === 'edit') ? 'block' : 'none';
+        document.getElementById('messagesSection').style.display = (section === 'messages') ? 'block' : 'none';
+        var navLinks = document.querySelectorAll('.admin2-nav a');
+        navLinks.forEach(function(link) { link.classList.remove('active'); });
+        if(section === 'edit') navLinks[0].classList.add('active');
+        else navLinks[1].classList.add('active');
+    }
+    function saveAdmin2Content() {
+        var content = document.getElementById('admin2Content').value;
+        localStorage.setItem('admin2Content', content);
+        alert('Ibirimo byakunze!');
+    }
+    // Load saved content
+    document.getElementById('admin2Content').value = localStorage.getItem('admin2Content') || '';
+    // Demo: Simulate messages from users
+    var demoMessages = [
+        {name: 'Jean', message: 'Nagerageje gukoresha admin, byagenze neza!'},
+        {name: 'Aline', message: 'Hari aho nasanze bitari gukora, mwabikosora.'},
+        {name: 'Eric', message: 'Ndashimira uburyo mwakoze iyi system.'}
+    ];
+    function loadMessages() {
+        var list = document.getElementById('admin2MessagesList');
+        list.innerHTML = '';
+        demoMessages.forEach(function(msg) {
+            var div = document.createElement('div');
+            div.className = 'admin2-message-item';
+            div.innerHTML = '<div class="admin2-message-header">'+msg.name+'</div><div class="admin2-message-content">'+msg.message+'</div>';
+            list.appendChild(div);
+        });
+    }
+    loadMessages();
+    </script>
+</body>
+</html>
